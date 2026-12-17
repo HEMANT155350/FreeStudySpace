@@ -352,3 +352,68 @@ async function loadResources() {
 const currentYear = document.querySelector("#current-year");
 if (currentYear) currentYear.textContent = String(new Date().getFullYear());
 if (notesGrid || catalogMessage) loadResources();
+
+const authTabs = document.querySelectorAll("[data-auth-tab]");
+const authPanels = document.querySelectorAll("[data-auth-panel]");
+
+if (authTabs.length && authPanels.length) {
+    authTabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+            const selectedTab = tab.dataset.authTab;
+            authTabs.forEach((item) => {
+                const isSelected = item === tab;
+                item.setAttribute("aria-selected", String(isSelected));
+                item.tabIndex = isSelected ? 0 : -1;
+            });
+            authPanels.forEach((panel) => {
+                panel.hidden = panel.dataset.authPanel !== selectedTab;
+            });
+        });
+
+        tab.addEventListener("keydown", (event) => {
+            if (!["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+            event.preventDefault();
+            const tabs = [...authTabs];
+            const direction = event.key === "ArrowRight" ? 1 : -1;
+            const nextIndex = (tabs.indexOf(tab) + direction + tabs.length) % tabs.length;
+            tabs[nextIndex].focus();
+            tabs[nextIndex].click();
+        });
+    });
+
+    document.querySelectorAll(".password-toggle").forEach((toggle) => {
+        toggle.addEventListener("click", () => {
+            const input = document.getElementById(toggle.dataset.passwordTarget);
+            if (!input) return;
+            const showPassword = input.type === "password";
+            input.type = showPassword ? "text" : "password";
+            toggle.textContent = showPassword ? "Hide" : "Show";
+            toggle.setAttribute("aria-label", `${showPassword ? "Hide" : "Show"} password`);
+        });
+    });
+
+    document.querySelectorAll("[data-auth-form]").forEach((form) => {
+        form.addEventListener("submit", (event) => {
+            event.preventDefault();
+            const submitButton = form.querySelector('button[type="submit"]');
+            const status = form.querySelector("[data-auth-status]");
+            if (!form.checkValidity()) {
+                form.reportValidity();
+                return;
+            }
+            submitButton.disabled = true;
+            submitButton.textContent = "Please wait…";
+            window.setTimeout(() => {
+                submitButton.disabled = false;
+                submitButton.textContent = form.dataset.authForm === "signup"
+                    ? "Create account"
+                    : "Log in";
+                if (status) {
+                    status.textContent = form.dataset.authForm === "signup"
+                        ? "Account details look good. Connect this form to your account service to finish sign-up."
+                        : "Sign-in details look good. Connect this form to your account service to finish login.";
+                }
+            }, 700);
+        });
+    });
+}

@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f8f8f5">
+    <meta name="description" content="Log in or create a FreeStudySpace account.">
+    <title>Log in / Sign up — FreeStudySpace</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+</head>
+
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header" id="top">
+        <div class="nav-shell">
+            <a class="brand" href="index.html" aria-label="FreeStudySpace home"><img src="FreeStudySpace.jpg"
+                    alt="FreeStudySpace" width="400" height="100"></a>
+            <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation"
+                aria-label="Open navigation"><span></span><span></span></button>
+            <nav class="primary-navigation" id="primary-navigation" aria-label="Main navigation">
+                <a href="index.html#notes">Browse notes</a>
+                <a href="index.html#how-it-works">How it works</a>
+                <a href="contact.html">Contact</a>
+                <a href="index.html#faq">FAQs</a>
+                <a class="nav-cta" href="auth.html" aria-current="page">Log in / Sign up<span aria-hidden="true">↗</span></a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main" class="auth-main">
+        <section class="auth-layout section-wrap" aria-labelledby="auth-title">
+            <div class="auth-copy">
+                <p class="eyebrow"><span class="eyebrow-dot"></span> Your learning space</p>
+                <h1 id="auth-title">Keep your study resources <span>close.</span></h1>
+                <p>Create an account or log in to manage saved notes and practical files from any device.</p>
+                <ul class="auth-benefits" aria-label="Account benefits">
+                    <li><span aria-hidden="true">✓</span> Save your favorite resources</li>
+                    <li><span aria-hidden="true">✓</span> Continue where you left off</li>
+                    <li><span aria-hidden="true">✓</span> Get new study content faster</li>
+                </ul>
+            </div>
+
+            <div class="auth-card">
+                <div class="auth-tabs" role="tablist" aria-label="Account options">
+                    <button type="button" role="tab" id="login-tab" aria-controls="login-panel"
+                        aria-selected="true" tabindex="0" data-auth-tab="login">Log in</button>
+                    <button type="button" role="tab" id="signup-tab" aria-controls="signup-panel"
+                        aria-selected="false" tabindex="-1" data-auth-tab="signup">Sign up</button>
+                </div>
+
+                <div id="login-panel" role="tabpanel" aria-labelledby="login-tab" data-auth-panel="login">
+                    <h2>Welcome back</h2>
+                    <p class="auth-card-intro">Log in to continue your study session.</p>
+                    <form class="auth-form" data-auth-form="login" novalidate>
+                        <label for="login-email">Email address</label>
+                        <input id="login-email" name="email" type="email" autocomplete="email"
+                            placeholder="you@example.com" required>
+
+                        <label for="login-password">Password</label>
+                        <div class="password-field">
+                            <input id="login-password" name="password" type="password"
+                                autocomplete="current-password" minlength="8" placeholder="Enter your password" required>
+                            <button class="password-toggle" type="button" data-password-target="login-password"
+                                aria-label="Show password">Show</button>
+                        </div>
+
+                        <div class="auth-form-row">
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="remember">
+                                <span>Remember me</span>
+                            </label>
+                            <a href="contact.html">Forgot password?</a>
+                        </div>
+
+                        <button class="auth-submit" type="submit">Log in</button>
+                        <p class="auth-status" data-auth-status aria-live="polite"></p>
+                    </form>
+                </div>
+
+                <div id="signup-panel" role="tabpanel" aria-labelledby="signup-tab" data-auth-panel="signup" hidden>
+                    <h2>Create your account</h2>
+                    <p class="auth-card-intro">Start organizing your study resources.</p>
+                    <form class="auth-form" data-auth-form="signup" novalidate>
+                        <label for="signup-name">Full name</label>
+                        <input id="signup-name" name="name" type="text" autocomplete="name"
+                            placeholder="Your name" required>
+
+                        <label for="signup-email">Email address</label>
+                        <input id="signup-email" name="email" type="email" autocomplete="email"
+                            placeholder="you@example.com" required>
+
+                        <label for="signup-password">Password</label>
+                        <div class="password-field">
+                            <input id="signup-password" name="password" type="password"
+                                autocomplete="new-password" minlength="8" placeholder="At least 8 characters" required>
+                            <button class="password-toggle" type="button" data-password-target="signup-password"
+                                aria-label="Show password">Show</button>
+                        </div>
+
+                        <label class="checkbox-label signup-consent">
+                            <input type="checkbox" name="consent" required>
+                            <span>I agree to use FreeStudySpace responsibly.</span>
+                        </label>
+
+                        <button class="auth-submit" type="submit">Create account</button>
+                        <p class="auth-status" data-auth-status aria-live="polite"></p>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <a class="brand footer-brand" href="index.html" aria-label="FreeStudySpace home"><img
+                    src="FreeStudySpace.jpg" alt="" width="400" height="100"></a>
+            <p>Notes that make sense. Space to learn.</p>
+            <nav aria-label="Footer navigation">
+                <a href="index.html#notes">Browse notes</a>
+                <a href="index.html#how-it-works">How it works</a>
+                <a href="index.html#faq">FAQs</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+            <span class="footer-copyright">© <span id="current-year">2026</span> FreeStudySpace</span>
+        </div>
+    </footer>
+    <script src="app.js?v=2" defer></script>
+</body>
+
+</html>
